@@ -93,6 +93,12 @@ window.addEventListener("load", () => {
   // Escenas: se dibujan al entrar cada sección
   sections.forEach((s) => ScrollTrigger.create({ trigger: s, start: "top 65%", onEnter: () => s.classList.add("in") }));
 
+  // Segunda pose dentro de una sección (p. ej. soporte: tablet → herramienta)
+  sections.filter((s) => s.dataset.pose2).forEach((s) => ScrollTrigger.create({
+    trigger: s, start: "center 45%", end: "bottom top",
+    onEnter: () => setPose(s.dataset.pose2), onLeaveBack: () => setPose(s.dataset.pose),
+  }));
+
   // Parallax del fondo
   gsap.to(".bg-dots-1", { yPercent: -20, ease: "none", scrollTrigger: { scrub: true } });
   gsap.to(".bg-dots-2", { yPercent: -40, ease: "none", scrollTrigger: { scrub: true } });
