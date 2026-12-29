@@ -3,12 +3,13 @@
 const CONFIG = {
   // Número de WhatsApp comercial en formato internacional sin "+" ni espacios, p. ej. "573001234567".
   // Mientras esté vacío, los botones de WhatsApp no se muestran.
-  whatsapp: "",
+  whatsapp: "573057492410",
   whatsappText: "Hola Kairos IT, quiero solicitar una cotización de ",
   // Destino del formulario (FormSubmit o Web3Forms). Mientras esté vacío, el formulario
   // abre el programa de correo del visitante con el mensaje ya escrito.
-  formEndpoint: "",
-  formMailto: "carlos.alferez@kairosit.com.co",
+  // FormSubmit (gratuito): el primer envío manda un correo de activación a soporte@kairosit.com.co
+  formEndpoint: "https://formsubmit.co/ajax/soporte@kairosit.com.co",
+  formMailto: "soporte@kairosit.com.co",
 };
 
 const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -171,15 +172,124 @@ window.addEventListener("load", () => {
     return () => { off(); gsap.set([move, tilt, glow], { clearProps: "all" }); };
   });
 
-  /* Móvil: KAI pequeño abajo a la derecha; solo cambia de pose */
+  /* Móvil: KAI vuela de una esquina a la otra entre secciones */
   mm.add("(max-width: 767px)", () => {
-    gsap.from(move, { y: 80, opacity: 0, duration: 0.8, ease: "power2.out" });
+    const sideX = (s) => (s.dataset.side === "right" ? window.innerWidth - move.offsetWidth - 8 : 8);
+    gsap.set(move, { x: () => sideX(sections[0]) });
+    gsap.from(move, { y: 120, opacity: 0, duration: 0.9, ease: "back.out(1.6)" });
     setPose(sections[0].dataset.pose);
-    sections.forEach((s) => ScrollTrigger.create({ trigger: s, start: "top 55%", end: "bottom 55%", onToggle: (self) => self.isActive && setPose(s.dataset.pose) }));
-    // En contacto se aparta para no tapar el formulario
-    const hide = gsap.to(move, { autoAlpha: 0, y: 60, paused: true, duration: 0.3 });
+
+    sections.slice(1).forEach((s, i) => {
+      const prev = sections[i];
+      const cross = prev.dataset.side !== s.dataset.side;
+      const flyPose = () => (s.dataset.side === "left" ? "kai-13-vuelo" : "kai-13-vuelo-der");
+      const tl = gsap.timeline({
+        scrollTrigger: {
+          trigger: s, start: "top 85%", end: "top 35%", scrub: 0.5, invalidateOnRefresh: true,
+          onLeaveBack: () => setPose(prev.dataset.pose),
+          onUpdate: (self) => {
+            if (self.progress > 0.8) setPose(s.dataset.pose);
+            else if (self.progress > 0.05) setPose(cross ? flyPose() : s.dataset.pose);
+          },
+        },
+      });
+      if (cross) {
+        tl.to(move, { keyframes: [
+          { x: () => (sideX(prev) + sideX(s)) / 2, y: () => -window.innerHeight * 0.18, rotation: s.dataset.side === "left" ? -8 : 8, ease: "sine.out" },
+          { x: () => sideX(s), y: 0, rotation: 0, ease: "sine.in" },
+        ], ease: "none" });
+      } else {
+        tl.to(move, { keyframes: [{ y: -40, ease: "power2.out" }, { y: 0, ease: "bounce.out" }], ease: "none" });
+      }
+    });
+    // En el formulario se aparta para no taparlo
+    const hide = gsap.to(move, { autoAlpha: 0, scale: 0.6, paused: true, duration: 0.3 });
     ScrollTrigger.create({ trigger: "#contact-form", start: "top 85%", end: "bottom top", onToggle: (self) => (self.isActive ? hide.play() : hide.reverse()) });
     return () => gsap.set(move, { clearProps: "all" });
+  });
+
+  /* ---------- Interacción: tocar a KAI, globo de diálogo y reacción al scroll ---------- */
+  const lean = document.querySelector(".kai-lean");
+  const hit = document.querySelector(".kai-hit");
+  const bubble = document.querySelector(".kai-bubble");
+  const say = bubble.querySelector(".kai-say");
+  const cta = bubble.querySelector(".kai-cta");
+  const select = document.querySelector('#contact-form select[name="servicio"]');
+  let current = sections[0], hideTimer, hovering = false, shownAt = 0;
+  const greeted = new Set();
+  hit.hidden = false;
+
+  function showBubble(sec, auto) {
+    current = sec;
+    say.textContent = sec.dataset.say || "";
+    if (sec.id === "inicio") { cta.textContent = "Ver servicios"; cta.href = "#respaldo"; cta.hidden = false; }
+    else if (sec.id === "contacto") { cta.hidden = true; }
+    else { cta.textContent = "Cotizar esto"; cta.href = "#contacto"; cta.hidden = false; }
+    bubble.hidden = false; shownAt = Date.now();
+    gsap.fromTo(bubble, { autoAlpha: 0, y: 10, scale: 0.95 }, { autoAlpha: 1, y: 0, scale: 1, duration: 0.3, ease: "back.out(2)" });
+    clearTimeout(hideTimer);
+    if (auto) hideTimer = setTimeout(() => !hovering && hideBubble(), 5000);
+  }
+  function hideBubble() {
+    gsap.to(bubble, { autoAlpha: 0, y: 6, duration: 0.2, onComplete: () => { bubble.hidden = true; } });
+  }
+  bubble.addEventListener("pointerenter", () => { hovering = true; clearTimeout(hideTimer); });
+  bubble.addEventListener("pointerleave", () => { hovering = false; hideTimer = setTimeout(hideBubble, 2500); });
+  bubble.querySelector(".kai-close").addEventListener("click", hideBubble);
+  cta.addEventListener("click", () => {
+    if (current.dataset.service && select) select.value = current.dataset.service;
+    hideBubble();
+  });
+
+  // Tocar a KAI: da un salto y habla
+  hit.addEventListener("click", () => {
+    gsap.fromTo(tilt, { y: 0 }, { keyframes: [{ y: -28, duration: 0.18, ease: "power2.out" }, { y: 0, duration: 0.5, ease: "bounce.out" }] });
+    if (!bubble.hidden && current === activeSection) hideBubble(); else showBubble(activeSection, false);
+  });
+
+  // Sección activa y saludo automático la primera vez que KAI llega a cada una
+  let activeSection = sections[0];
+  sections.forEach((s) => ScrollTrigger.create({
+    trigger: s, start: "top 45%", end: "bottom 45%",
+    onToggle: (self) => {
+      if (!self.isActive) return;
+      activeSection = s;
+      if (!bubble.hidden && current !== s) hideBubble();
+      if (!greeted.has(s.id) && s.id !== "contacto") {
+        greeted.add(s.id);
+        setTimeout(() => activeSection === s && showBubble(s, true), 700);
+      }
+    },
+  }));
+  setTimeout(() => { greeted.add("inicio"); showBubble(sections[0], true); }, 1700);
+
+  // Se inclina según la velocidad del scroll
+  const leanTo = gsap.quickTo(lean, "rotation", { duration: 0.5, ease: "power3" });
+  let leanReset;
+  ScrollTrigger.create({ onUpdate: (self) => {
+    const v = self.getVelocity();
+    leanTo(gsap.utils.clamp(-7, 7, v / 250));
+    // Si el visitante sigue bajando, KAI deja de hablar
+    if (!bubble.hidden && !hovering && Math.abs(v) > 400 && Date.now() - shownAt > 800) hideBubble();
+    clearTimeout(leanReset); leanReset = setTimeout(() => leanTo(0), 140);
+  } });
+
+  // La zona tocable y el globo siguen a KAI en pantalla
+  gsap.ticker.add(() => {
+    const r = move.getBoundingClientRect();
+    const visible = Number(gsap.getProperty(move, "opacity")) > 0.05 && r.bottom > 0 && r.top < innerHeight;
+    hit.style.display = visible ? "block" : "none";
+    Object.assign(hit.style, { left: r.left + r.width * 0.2 + "px", top: r.top + r.height * 0.12 + "px", width: r.width * 0.6 + "px", height: r.height * 0.8 + "px" });
+    if (bubble.hidden) return;
+    const bw = bubble.offsetWidth, bh = bubble.offsetHeight, nav = 72;
+    let top = r.top + r.height * 0.1 - bh - 10;
+    let left = r.left + r.width / 2 - bw / 2;
+    if (top < nav) { // sin espacio arriba: al lado de KAI
+      top = Math.max(nav, r.top + r.height * 0.25);
+      left = r.left + r.width / 2 > innerWidth / 2 ? r.left - bw + r.width * 0.15 : r.right - r.width * 0.15;
+    }
+    bubble.style.top = Math.min(top, innerHeight - bh - 8) + "px";
+    bubble.style.left = gsap.utils.clamp(16, innerWidth - bw - 16, left) + "px";
   });
 
   // Parpadeo (se activa cuando exista la pose kai-02-parpadeo)

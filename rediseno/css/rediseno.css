@@ -19,7 +19,8 @@ a{color:var(--ice)}
 .nav{position:fixed;inset:0 0 auto;z-index:50;display:flex;align-items:center;justify-content:space-between;padding:14px clamp(16px,4vw,48px);background:rgba(5,11,26,.72);backdrop-filter:blur(12px);border-bottom:1px solid rgba(156,200,255,.08)}
 .brand{display:flex;align-items:center;gap:10px;color:var(--white);text-decoration:none;font:600 20px "Space Grotesk",sans-serif}
 .brand b{color:var(--cyan)}
-.brand-mark{width:28px;height:28px;color:var(--ice)}
+.brand-logo{width:auto;height:40px}
+.footer-logo{height:48px;width:auto;opacity:.9}
 .nav ul{display:flex;align-items:center;gap:28px;list-style:none;margin:0;padding:0}
 .nav ul a{color:var(--silver);text-decoration:none;font-weight:500}
 .nav ul a:hover{color:var(--white)}
@@ -41,7 +42,7 @@ a{color:var(--ice)}
 /* KAI */
 .kai-stage{position:fixed;inset:0;z-index:5;pointer-events:none}
 .kai-move{position:absolute;left:50%;top:54%;height:74vh;aspect-ratio:2/3;will-change:transform}
-.kai-tilt,.kai-breath{width:100%;height:100%}
+.kai-lean,.kai-tilt,.kai-breath{width:100%;height:100%}
 .kai-breath{animation:breath 3.2s ease-in-out infinite}
 @keyframes breath{50%{transform:translateY(-4px)}}
 .kai-pose{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;opacity:0;transition:opacity .25s ease;filter:drop-shadow(0 30px 40px rgba(0,0,0,.45))}
@@ -50,6 +51,15 @@ a{color:var(--ice)}
 .kai-glow{position:absolute;left:50%;top:54%;width:70vh;height:70vh;border-radius:50%;background:radial-gradient(circle,rgba(47,123,255,.28),rgba(34,211,238,.06) 45%,transparent 70%);transform:translate(-50%,-50%);will-change:transform}
 .kai-devtag{position:fixed;left:16px;bottom:16px;font:12px/1.4 ui-monospace,monospace;background:rgba(18,39,79,.9);color:var(--ice);border:1px solid var(--line);padding:6px 10px;border-radius:8px}
 .kai-inline{display:none}
+
+/* Interacción: zona tocable y globo de diálogo */
+.kai-hit{position:fixed;z-index:8;border:0;background:transparent;cursor:pointer;border-radius:40%;padding:0}
+.kai-hit:focus-visible{outline:2px solid var(--cyan)}
+.kai-bubble{position:fixed;z-index:9;width:min(300px,calc(100vw - 32px));padding:16px 18px 14px;border-radius:18px;background:rgba(10,26,58,.96);border:1px solid var(--line);box-shadow:0 16px 40px rgba(0,0,0,.45);color:var(--white);font-size:15px;line-height:1.45}
+.kai-say{margin:0 0 12px}
+.kai-bubble-actions{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.kai-close{background:none;border:0;color:var(--silver);font:inherit;font-size:14px;cursor:pointer;min-height:40px;padding:0 6px}
+.kai-close:hover{color:var(--white)}
 
 /* Secciones */
 main{position:relative;z-index:6}
@@ -112,16 +122,17 @@ main{position:relative;z-index:6}
   .sec[data-side="left"] .sec-text{order:0}
   .sec-slot{max-height:260px;max-width:340px}
   .form .row{grid-template-columns:1fr}
-  .kai-move{left:auto;right:8px;top:auto;bottom:12px;height:34vh;max-height:280px}
+  .kai-move{left:0;top:auto;bottom:12px;height:28vh;max-height:220px}
   .kai-glow{display:none}
   .has-wa .kai-move{bottom:84px}
+  .kai-bubble{font-size:14px}
   .sec-text{padding-right:0}
 }
 
 /* Movimiento reducido: KAI quieto junto a cada sección */
 @media (prefers-reduced-motion:reduce){
   html{scroll-behavior:auto}
-  .kai-stage,.kai-glow{display:none}
+  .kai-stage,.kai-glow,.kai-hit,.kai-bubble{display:none !important}
   .kai-breath{animation:none}
   .kai-inline{display:block;width:min(260px,60%);height:auto;margin:0 auto;grid-column:1/-1}
   .scene *{transition:none !important;stroke-dashoffset:0 !important}

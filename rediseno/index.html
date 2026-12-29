@@ -20,8 +20,7 @@
 
   <header class="nav" id="nav">
     <a class="brand" href="#inicio" aria-label="Kairos IT SAS, inicio">
-      <!-- Provisional: aquí va el logo nuevo azul/plateado como recurso independiente -->
-      <svg class="brand-mark" viewBox="0 0 32 32" aria-hidden="true"><path d="M9 5h14M9 27h14M11 5c0 7 10 7 10 11s-10 4-10 11M21 5c0 7-10 7-10 11s10 4 10 11" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+      <img class="brand-logo" src="img/logo-kairos-96.webp" alt="" width="90" height="96">
       <span>Kairos <b>IT</b></span>
     </a>
     <nav aria-label="Principal">
@@ -40,6 +39,7 @@
   <div class="kai-stage" aria-hidden="true">
     <div class="kai-glow"></div>
     <div class="kai-move">
+      <div class="kai-lean">
       <div class="kai-tilt">
         <div class="kai-breath">
           <img class="kai-pose is-active" data-pose="kai-01-saludo" src="img/kai-01-saludo-800.webp" srcset="img/kai-01-saludo-480.webp 480w, img/kai-01-saludo-800.webp 800w" sizes="(max-width: 767px) 40vw, 32vw" alt="" width="800" height="1200" decoding="async">
@@ -60,7 +60,18 @@
         </div>
       </div>
     </div>
+    </div>
     <span class="kai-devtag" hidden></span>
+  </div>
+
+  <!-- Interacción con KAI: botón sobre el personaje y globo de diálogo -->
+  <button class="kai-hit" type="button" aria-label="Hablar con KAI" hidden></button>
+  <div class="kai-bubble" role="status" aria-live="polite" hidden>
+    <p class="kai-say"></p>
+    <div class="kai-bubble-actions">
+      <a class="btn btn-sm kai-cta" href="#contacto">Cotizar esto</a>
+      <button class="kai-close" type="button" aria-label="Cerrar mensaje">Cerrar</button>
+    </div>
   </div>
 
   <div class="bg-layers" aria-hidden="true">
@@ -71,7 +82,7 @@
 
   <main id="contenido">
 
-    <section class="sec hero" id="inicio" data-side="right" data-scale="1.12" data-pose="kai-01-saludo" data-move="enter">
+    <section class="sec hero" id="inicio" data-say="¡Hola! Soy KAI, el guía de Kairos IT. Baja conmigo y te muestro lo que hacemos." data-service="" data-side="right" data-scale="1.12" data-pose="kai-01-saludo" data-move="enter">
       <div class="sec-text">
         <p class="eyebrow">Kairos IT SAS · Bogotá</p>
         <h1>Tecnología que llega <span class="hl">en el momento oportuno</span></h1>
@@ -87,7 +98,7 @@
       <img class="kai-inline" src="img/kai-01-saludo-480.webp" alt="" width="480" height="720" loading="lazy">
     </section>
 
-    <section class="sec" id="respaldo" data-side="left" data-scale="0.9" data-pose="kai-03-respaldo" data-move="fly">
+    <section class="sec" id="respaldo" data-say="Una copia de seguridad que nunca se prueba no es una copia. Nosotros las verificamos." data-service="Respaldo y continuidad" data-side="left" data-scale="0.9" data-pose="kai-03-respaldo" data-move="fly">
       <div class="sec-text">
         <p class="eyebrow">Nuestra bandera</p>
         <h2>Respaldo y continuidad</h2>
@@ -110,7 +121,7 @@
       <img class="kai-inline" src="img/kai-03-respaldo-480.webp" alt="" width="480" height="720" loading="lazy">
     </section>
 
-    <section class="sec" id="seguridad" data-side="right" data-scale="0.9" data-pose="kai-04-seguridad" data-move="slide">
+    <section class="sec" id="seguridad" data-say="Firewall, antivirus y usuarios capacitados: la seguridad es un trabajo en equipo." data-service="Seguridad y cumplimiento" data-side="right" data-scale="0.9" data-pose="kai-04-seguridad" data-move="slide">
       <div class="sec-text">
         <p class="eyebrow">Prevención</p>
         <h2>Seguridad y cumplimiento</h2>
@@ -132,7 +143,7 @@
       <img class="kai-inline" src="img/kai-04-seguridad-480.webp" alt="" width="480" height="720" loading="lazy">
     </section>
 
-    <section class="sec" id="soporte" data-side="left" data-scale="0.9" data-pose="kai-05-soporte-tablet" data-pose2="kai-06-soporte-herramienta" data-move="fly">
+    <section class="sec" id="soporte" data-say="Cada solicitud recibe su número de ticket para hacerle seguimiento de principio a fin." data-service="Soporte TI y Helpdesk" data-side="left" data-scale="0.9" data-pose="kai-05-soporte-tablet" data-pose2="kai-06-soporte-herramienta" data-move="fly">
       <div class="sec-text">
         <p class="eyebrow">Siempre contigo</p>
         <h2>Soporte TI y Helpdesk</h2>
@@ -155,7 +166,7 @@
       <img class="kai-inline" src="img/kai-05-soporte-tablet-480.webp" alt="" width="480" height="720" loading="lazy">
     </section>
 
-    <section class="sec" id="infraestructura" data-side="right" data-scale="0.9" data-pose="kai-07-infra-cable" data-move="slide">
+    <section class="sec" id="infraestructura" data-say="Una red bien documentada es más fácil de mantener y de reparar." data-service="Infraestructura y redes" data-side="right" data-scale="0.9" data-pose="kai-07-infra-cable" data-move="slide">
       <div class="sec-text">
         <p class="eyebrow">Conectividad</p>
         <h2>Infraestructura y redes</h2>
@@ -178,7 +189,7 @@
       <img class="kai-inline" src="img/kai-07-infra-cable-480.webp" alt="" width="480" height="720" loading="lazy">
     </section>
 
-    <section class="sec" id="desarrollo" data-side="left" data-scale="0.9" data-pose="kai-08-dev-tecleando" data-move="fly">
+    <section class="sec" id="desarrollo" data-say="¿Hay un proceso repetitivo en tu empresa? Probablemente lo podemos automatizar." data-service="Desarrollo de software" data-side="left" data-scale="0.9" data-pose="kai-08-dev-tecleando" data-move="fly">
       <div class="sec-text">
         <p class="eyebrow">De la idea al despliegue</p>
         <h2>Desarrollo de software</h2>
@@ -201,7 +212,7 @@
       <img class="kai-inline" src="img/kai-08-dev-tecleando-480.webp" alt="" width="480" height="720" loading="lazy">
     </section>
 
-    <section class="sec" id="ia" data-side="right" data-scale="0.9" data-pose="kai-09-ia-pensando" data-move="slide">
+    <section class="sec" id="ia" data-say="La IA sirve cuando resuelve un problema concreto. Empecemos por el tuyo." data-service="IA y analítica" data-side="right" data-scale="0.9" data-pose="kai-09-ia-pensando" data-move="slide">
       <div class="sec-text">
         <p class="eyebrow">Inteligencia aplicada</p>
         <h2>IA y analítica</h2>
@@ -222,7 +233,7 @@
       <img class="kai-inline" src="img/kai-09-ia-pensando-480.webp" alt="" width="480" height="720" loading="lazy">
     </section>
 
-    <section class="sec" id="equipos" data-side="left" data-scale="0.9" data-pose="kai-10-equipos-portatil" data-move="fly">
+    <section class="sec" id="equipos" data-say="Te entregamos los equipos configurados, instalados y listos para trabajar." data-service="Venta de equipos" data-side="left" data-scale="0.9" data-pose="kai-10-equipos-portatil" data-move="fly">
       <div class="sec-text">
         <p class="eyebrow">Hardware empresarial</p>
         <h2>Venta de equipos</h2>
@@ -241,7 +252,7 @@
       <img class="kai-inline" src="img/kai-10-equipos-portatil-480.webp" alt="" width="480" height="720" loading="lazy">
     </section>
 
-    <section class="sec" id="consultoria" data-side="right" data-scale="0.9" data-pose="kai-11-consultoria-senalando" data-move="slide">
+    <section class="sec" id="consultoria" data-say="Primero el diagnóstico y después la inversión. Así no se gasta de más." data-service="Consultoría tecnológica" data-side="right" data-scale="0.9" data-pose="kai-11-consultoria-senalando" data-move="slide">
       <div class="sec-text">
         <p class="eyebrow">Acompañamiento</p>
         <h2>Consultoría tecnológica</h2>
@@ -262,7 +273,7 @@
       <img class="kai-inline" src="img/kai-11-consultoria-senalando-480.webp" alt="" width="480" height="720" loading="lazy">
     </section>
 
-    <section class="sec contact" id="contacto" data-side="right" data-scale="1.05" data-pose="kai-12-contacto-invitacion" data-move="fly">
+    <section class="sec contact" id="contacto" data-say="¡Escríbenos! Te respondemos con una propuesta a tu medida." data-service="" data-side="right" data-scale="1.05" data-pose="kai-12-contacto-invitacion" data-move="fly">
       <div class="sec-text">
         <p class="eyebrow">Hablemos</p>
         <h2>Construyamos algo juntos</h2>
@@ -292,6 +303,8 @@
         </form>
         <div class="contact-info">
           <p><b>Ubicación:</b> Bogotá, Colombia (atención presencial bajo agenda)</p>
+          <p><b>Correo:</b> <a href="mailto:soporte@kairosit.com.co">soporte@kairosit.com.co</a></p>
+          <p><b>WhatsApp (cotizaciones):</b> 305 749 2410</p>
           <p><b>Horario:</b> lunes a viernes 8:00 a. m. – 6:00 p. m.; sábados 9:00 a. m. – 1:00 p. m.</p>
           <a class="btn btn-ghost wa" href="#" data-wa hidden>Cotizaciones por WhatsApp</a>
         </div>
@@ -302,6 +315,7 @@
   </main>
 
   <footer class="footer">
+    <img class="footer-logo" src="img/logo-kairos-96.webp" alt="Kairos IT SAS" width="45" height="48" loading="lazy">
     <p>© 2026 Kairos IT SAS · Bogotá, Colombia</p>
   </footer>
 
