@@ -1,0 +1,182 @@
+/* Kairos IT SAS — rediseño con KAI (versión de desarrollo)
+   Configuración pendiente de confirmar con Carlos: */
+const CONFIG = {
+  // Número de WhatsApp comercial en formato internacional sin "+" ni espacios, p. ej. "573001234567".
+  // Mientras esté vacío, los botones de WhatsApp no se muestran.
+  whatsapp: "",
+  whatsappText: "Hola Kairos IT, quiero solicitar una cotización de ",
+  // Destino del formulario (FormSubmit o Web3Forms). Mientras esté vacío, el formulario
+  // abre el programa de correo del visitante con el mensaje ya escrito.
+  formEndpoint: "",
+  formMailto: "carlos.alferez@kairosit.com.co",
+};
+
+const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+const sections = [...document.querySelectorAll(".sec")];
+
+/* ---------- Menú móvil ---------- */
+const toggle = document.querySelector(".nav-toggle");
+const links = document.getElementById("nav-links");
+toggle.addEventListener("click", () => {
+  const open = links.classList.toggle("open");
+  toggle.setAttribute("aria-expanded", open);
+});
+links.addEventListener("click", (e) => { if (e.target.closest("a")) { links.classList.remove("open"); toggle.setAttribute("aria-expanded", "false"); } });
+
+/* ---------- WhatsApp ---------- */
+if (CONFIG.whatsapp) {
+  const href = `https://wa.me/${CONFIG.whatsapp}?text=${encodeURIComponent(CONFIG.whatsappText)}`;
+  document.querySelectorAll("[data-wa]").forEach((a) => { a.href = href; a.target = "_blank"; a.rel = "noopener"; a.hidden = false; });
+  document.body.classList.add("has-wa");
+}
+
+/* ---------- Formulario ---------- */
+const form = document.getElementById("contact-form");
+const statusEl = form.querySelector(".form-status");
+const startedAt = Date.now();
+form.addEventListener("submit", async (e) => {
+  e.preventDefault();
+  statusEl.className = "form-status";
+  if (!form.checkValidity()) { statusEl.textContent = "Revisa los campos obligatorios."; statusEl.classList.add("err"); form.reportValidity(); return; }
+  const data = Object.fromEntries(new FormData(form));
+  if (data._honey || Date.now() - startedAt < 3000) return; // antispam
+  delete data._honey;
+
+  if (!CONFIG.formEndpoint) {
+    const body = Object.entries(data).map(([k, v]) => `${k}: ${v}`).join("\n");
+    window.location.href = `mailto:${CONFIG.formMailto}?subject=${encodeURIComponent("Solicitud de cotización - " + data.servicio)}&body=${encodeURIComponent(body)}`;
+    statusEl.textContent = "Se abrió tu programa de correo con la solicitud lista para enviar.";
+    statusEl.classList.add("ok");
+    return;
+  }
+  const btn = form.querySelector("button[type=submit]");
+  btn.disabled = true; statusEl.textContent = "Enviando…";
+  try {
+    const res = await fetch(CONFIG.formEndpoint, { method: "POST", headers: { "Content-Type": "application/json", Accept: "application/json" }, body: JSON.stringify({ ...data, _subject: "Solicitud de cotización - " + data.servicio }) });
+    if (!res.ok) throw new Error(res.status);
+    statusEl.textContent = "¡Gracias! Recibimos tu solicitud y te responderemos pronto.";
+    statusEl.classList.add("ok"); form.reset();
+    document.dispatchEvent(new CustomEvent("kai:sent"));
+  } catch (err) {
+    statusEl.textContent = `No pudimos enviar el mensaje. Escríbenos a ${CONFIG.formMailto}.`;
+    statusEl.classList.add("err");
+  } finally { btn.disabled = false; }
+});
+
+/* ---------- KAI y animaciones ---------- */
+window.addEventListener("load", () => {
+  if (reduceMotion || !window.gsap || !window.ScrollTrigger) {
+    sections.forEach((s) => s.classList.add("in"));
+    return;
+  }
+  gsap.registerPlugin(ScrollTrigger);
+
+  const move = document.querySelector(".kai-move");
+  const tilt = document.querySelector(".kai-tilt");
+  const glow = document.querySelector(".kai-glow");
+  const devtag = document.querySelector(".kai-devtag");
+  const showDev = new URLSearchParams(location.search).has("dev");
+
+  // Poses: cuando lleguen las imágenes definitivas se agregan como <img class="kai-pose" data-pose="kai-XX-...">.
+  const poses = Object.fromEntries([...document.querySelectorAll(".kai-pose")].map((i) => [i.dataset.pose, i]));
+  let currentPose = "base";
+  function setPose(name) {
+    const target = poses[name] ? name : "base";
+    if (showDev) { devtag.hidden = false; devtag.textContent = `Pose: ${name}${poses[name] ? "" : " (provisional)"}`; }
+    if (target === currentPose) return;
+    poses[currentPose].classList.remove("is-active");
+    poses[target].classList.add("is-active");
+    gsap.fromTo(poses[target], { scale: 0.97 }, { scale: 1, duration: 0.3, ease: "power2.out" });
+    currentPose = target;
+  }
+
+  // Escenas: se dibujan al entrar cada sección
+  sections.forEach((s) => ScrollTrigger.create({ trigger: s, start: "top 65%", onEnter: () => s.classList.add("in") }));
+
+  // Parallax del fondo
+  gsap.to(".bg-dots-1", { yPercent: -20, ease: "none", scrollTrigger: { scrub: true } });
+  gsap.to(".bg-dots-2", { yPercent: -40, ease: "none", scrollTrigger: { scrub: true } });
+
+  // Contacto: KAI señala el botón principal
+  ScrollTrigger.create({ trigger: "#contacto", start: "top 40%", once: true, onEnter: () => {
+    const b = document.querySelector("#contact-form .btn"); b.classList.add("is-pointed");
+  } });
+  document.addEventListener("kai:sent", () => setPose("kai-14-despedida"));
+
+  const mm = gsap.matchMedia();
+
+  /* Escritorio y tableta: KAI recorre la página en zigzag */
+  mm.add("(min-width: 768px)", () => {
+    const flights = window.innerWidth >= 1024;
+    // x de llegada = centro del espacio reservado (.sec-slot) de cada sección, relativo al centro de la pantalla
+    const slotX = (s) => { const r = s.querySelector(".sec-slot").getBoundingClientRect(); return r.left + r.width / 2 - window.innerWidth / 2; };
+    const scaleOf = (s) => parseFloat(s.dataset.scale || 1);
+
+    gsap.set(move, { xPercent: -50, yPercent: -50, x: () => slotX(sections[0]), scale: scaleOf(sections[0]) });
+    gsap.set(glow, { x: () => slotX(sections[0]) });
+
+    // Entrada en el inicio: planea desde arriba y aterriza
+    gsap.from(move, { y: -window.innerHeight * 0.6, rotation: -8, opacity: 0, duration: 1.4, ease: "power3.out" });
+    setPose(sections[0].dataset.pose);
+
+    sections.slice(1).forEach((s, i) => {
+      const prev = sections[i];
+      const fly = flights && s.dataset.move === "fly";
+      const tl = gsap.timeline({
+        scrollTrigger: {
+          trigger: s, start: "top 85%", end: "top 20%", scrub: 0.6, invalidateOnRefresh: true,
+          onEnter: () => setPose(fly ? "kai-13-vuelo" : s.dataset.pose),
+          onLeaveBack: () => setPose(prev.dataset.pose),
+          onUpdate: (self) => { if (self.progress > 0.75) setPose(s.dataset.pose); else if (fly && self.progress > 0.05) setPose("kai-13-vuelo"); },
+        },
+      });
+      const dir = Math.sign(slotX(s) - slotX(prev)) || 1;
+      if (fly) {
+        tl.to(move, { keyframes: [
+          { x: () => (slotX(prev) + slotX(s)) / 2, y: () => -window.innerHeight * 0.14, rotation: 6 * dir, scale: () => scaleOf(s) * 0.85, ease: "sine.out" },
+          { x: () => slotX(s), y: 0, rotation: 0, scale: () => scaleOf(s), ease: "sine.in" },
+        ], ease: "none" }, 0);
+      } else {
+        tl.to(move, { keyframes: [
+          { x: () => (slotX(prev) + slotX(s)) / 2, rotation: 4 * dir, ease: "sine.inOut" },
+          { x: () => slotX(s), rotation: 0, scale: () => scaleOf(s), ease: "sine.inOut" },
+        ], ease: "none" }, 0);
+      }
+      tl.to(glow, { x: () => slotX(s), ease: "none" }, 0);
+    });
+
+    // Seguimiento sutil del cursor (solo con mouse)
+    let off = () => {};
+    if (window.matchMedia("(pointer: fine)").matches) {
+      const rx = gsap.quickTo(tilt, "rotation", { duration: 0.8, ease: "power3" });
+      const tx = gsap.quickTo(tilt, "x", { duration: 0.8, ease: "power3" });
+      const onMove = (e) => { const k = e.clientX / window.innerWidth - 0.5; rx(k * 8); tx(k * 16); };
+      window.addEventListener("pointermove", onMove);
+      off = () => window.removeEventListener("pointermove", onMove);
+    }
+    return () => { off(); gsap.set([move, tilt, glow], { clearProps: "all" }); };
+  });
+
+  /* Móvil: KAI pequeño abajo a la derecha; solo cambia de pose */
+  mm.add("(max-width: 767px)", () => {
+    gsap.from(move, { y: 80, opacity: 0, duration: 0.8, ease: "power2.out" });
+    setPose(sections[0].dataset.pose);
+    sections.forEach((s) => ScrollTrigger.create({ trigger: s, start: "top 55%", end: "bottom 55%", onToggle: (self) => self.isActive && setPose(s.dataset.pose) }));
+    // En contacto se aparta para no tapar el formulario
+    const hide = gsap.to(move, { autoAlpha: 0, y: 60, paused: true, duration: 0.3 });
+    ScrollTrigger.create({ trigger: "#contact-form", start: "top 85%", end: "bottom top", onToggle: (self) => (self.isActive ? hide.play() : hide.reverse()) });
+    return () => gsap.set(move, { clearProps: "all" });
+  });
+
+  // Parpadeo (se activa cuando exista la pose kai-02-parpadeo)
+  if (poses["kai-02-parpadeo"]) {
+    const blink = () => {
+      if (currentPose === "kai-01-saludo") {
+        poses["kai-02-parpadeo"].classList.add("is-active");
+        setTimeout(() => poses["kai-02-parpadeo"].classList.remove("is-active"), 120);
+      }
+      setTimeout(blink, 3000 + Math.random() * 3000);
+    };
+    setTimeout(blink, 3000);
+  }
+});

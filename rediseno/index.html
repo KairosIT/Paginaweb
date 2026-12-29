@@ -1,0 +1,302 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Kairos IT SAS | Soporte TI, copias de seguridad, redes y desarrollo de software en Bogotá</title>
+  <meta name="claude:search" content="Versión de desarrollo del sitio web de una empresa de TI en Bogotá. Un búho robótico mascota acompaña al visitante con animaciones al hacer scroll por secciones de servicios: respaldo, seguridad, soporte, redes, desarrollo, IA, equipos, consultoría y contacto. Estética azul oscuro tecnológica, tipo landing page con scrollytelling.">
+  <meta name="description" content="Kairos IT SAS: copias de seguridad, seguridad de la red, soporte TI y Helpdesk, infraestructura y redes, desarrollo de software, IA y venta de equipos para empresas en Bogotá.">
+  <!-- Versión de desarrollo: no indexar hasta su aprobación -->
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="theme-color" content="#050B1A">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet">
+  <link rel="preload" as="image" href="img/kai-provisional-800.webp" imagesrcset="img/kai-provisional-480.webp 480w, img/kai-provisional-800.webp 800w" imagesizes="(max-width: 767px) 40vw, 32vw">
+  <link rel="stylesheet" href="css/rediseno.css">
+</head>
+<body>
+  <a class="skip" href="#contenido">Saltar al contenido</a>
+
+  <header class="nav" id="nav">
+    <a class="brand" href="#inicio" aria-label="Kairos IT SAS, inicio">
+      <!-- Provisional: aquí va el logo nuevo azul/plateado como recurso independiente -->
+      <svg class="brand-mark" viewBox="0 0 32 32" aria-hidden="true"><path d="M9 5h14M9 27h14M11 5c0 7 10 7 10 11s-10 4-10 11M21 5c0 7-10 7-10 11s10 4 10 11" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+      <span>Kairos <b>IT</b></span>
+    </a>
+    <nav aria-label="Principal">
+      <button class="nav-toggle" aria-expanded="false" aria-controls="nav-links">Menú</button>
+      <ul id="nav-links">
+        <li><a href="#respaldo">Servicios</a></li>
+        <li><a href="#soporte">Soporte</a></li>
+        <li><a href="#consultoria">Consultoría</a></li>
+        <li><a href="#contacto">Contacto</a></li>
+        <li><a class="btn btn-sm" href="#contacto" data-cta>Solicitar cotización</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <!-- Capa fija de KAI: decorativa, no recibe clics -->
+  <div class="kai-stage" aria-hidden="true">
+    <div class="kai-glow"></div>
+    <div class="kai-move">
+      <div class="kai-tilt">
+        <div class="kai-breath">
+          <img class="kai-pose is-active" data-pose="base" src="img/kai-provisional-800.webp" srcset="img/kai-provisional-480.webp 480w, img/kai-provisional-800.webp 800w" sizes="(max-width: 767px) 40vw, 32vw" alt="" width="800" height="1088" decoding="async">
+        </div>
+      </div>
+    </div>
+    <span class="kai-devtag" hidden></span>
+  </div>
+
+  <div class="bg-layers" aria-hidden="true">
+    <div class="bg-grid"></div>
+    <div class="bg-dots bg-dots-1"></div>
+    <div class="bg-dots bg-dots-2"></div>
+  </div>
+
+  <main id="contenido">
+
+    <section class="sec hero" id="inicio" data-side="right" data-scale="1.12" data-pose="kai-01-saludo" data-move="enter">
+      <div class="sec-text">
+        <p class="eyebrow">Kairos IT SAS · Bogotá</p>
+        <h1>Tecnología que llega <span class="hl">en el momento oportuno</span></h1>
+        <p class="lead">Somos tu aliado estratégico en soluciones tecnológicas: protegemos tu información, mantenemos tu operación en marcha y construimos el software que tu empresa necesita.</p>
+        <div class="actions">
+          <a class="btn" href="#respaldo">Ver servicios</a>
+          <a class="btn btn-ghost" href="#contacto" data-cta>Solicitar cotización</a>
+        </div>
+      </div>
+      <div class="sec-slot" aria-hidden="true">
+        <svg class="scene scene-hero" viewBox="0 0 400 400"><circle cx="200" cy="200" r="150"/><circle cx="200" cy="200" r="110"/><path d="M50 200h60M290 200h60M200 50v60M200 290v60"/></svg>
+      </div>
+      <img class="kai-inline" src="img/kai-provisional-480.webp" alt="" width="480" height="653" loading="lazy">
+    </section>
+
+    <section class="sec" id="respaldo" data-side="left" data-scale="0.9" data-pose="kai-03-respaldo" data-move="fly">
+      <div class="sec-text">
+        <p class="eyebrow">Nuestra bandera</p>
+        <h2>Respaldo y continuidad</h2>
+        <p class="lead">Tu información a salvo, pase lo que pase. Diseñamos, ejecutamos y verificamos las copias de seguridad de tu empresa.</p>
+        <ul class="feat">
+          <li>Copias automáticas de servidores y equipos</li>
+          <li>NAS y discos externos con rotación fuera de la oficina</li>
+          <li>Respaldo en la nube y de correo</li>
+          <li>Pruebas de restauración y alertas cuando una copia falla</li>
+        </ul>
+      </div>
+      <div class="sec-slot" aria-hidden="true">
+        <svg class="scene scene-backup" viewBox="0 0 400 400">
+          <rect x="40" y="250" width="90" height="60" rx="8"/><rect x="270" y="250" width="90" height="60" rx="8"/>
+          <path d="M290 120a40 40 0 0 1 76 10 30 30 0 0 1-6 58h-96a34 34 0 0 1 26-68z"/>
+          <path class="flow" d="M200 200C150 220 110 230 85 250"/><path class="flow" d="M200 200c50 20 90 30 115 50"/><path class="flow" d="M200 200c30-20 60-20 90-14"/>
+          <text x="85" y="285">NAS</text><text x="315" y="285">Disco</text><text x="320" y="162">Nube</text>
+        </svg>
+      </div>
+      <img class="kai-inline" src="img/kai-provisional-480.webp" alt="" width="480" height="653" loading="lazy">
+    </section>
+
+    <section class="sec" id="seguridad" data-side="right" data-scale="0.9" data-pose="kai-04-seguridad" data-move="slide">
+      <div class="sec-text">
+        <p class="eyebrow">Prevención</p>
+        <h2>Seguridad y cumplimiento</h2>
+        <p class="lead">Protegemos tu red, tus equipos y tus instalaciones, y te preparamos para pasar auditorías con tranquilidad.</p>
+        <ul class="feat">
+          <li>Firewall, antivirus corporativo y bloqueo de páginas</li>
+          <li>Videovigilancia CCTV</li>
+          <li>Preparación y acompañamiento en auditorías</li>
+          <li>Capacitación de usuarios en buenas prácticas</li>
+        </ul>
+      </div>
+      <div class="sec-slot" aria-hidden="true">
+        <svg class="scene scene-security" viewBox="0 0 400 400">
+          <path class="shield" d="M200 70l110 40v80c0 70-50 115-110 140-60-25-110-70-110-140v-80z"/>
+          <g class="cams"><rect x="20" y="30" width="80" height="50" rx="6"/><rect x="300" y="30" width="80" height="50" rx="6"/><rect x="20" y="320" width="80" height="50" rx="6"/><rect x="300" y="320" width="80" height="50" rx="6"/></g>
+          <g class="threats"><circle cx="40" cy="200" r="5"/><circle cx="365" cy="170" r="5"/><circle cx="350" cy="250" r="5"/></g>
+        </svg>
+      </div>
+      <img class="kai-inline" src="img/kai-provisional-480.webp" alt="" width="480" height="653" loading="lazy">
+    </section>
+
+    <section class="sec" id="soporte" data-side="left" data-scale="0.9" data-pose="kai-05-soporte-tablet" data-move="fly">
+      <div class="sec-text">
+        <p class="eyebrow">Siempre contigo</p>
+        <h2>Soporte TI y Helpdesk</h2>
+        <p class="lead">Mantenemos tu plataforma estable y segura, con atención remota y en sitio. Cada solicitud queda registrada con un número de ticket.</p>
+        <ul class="feat">
+          <li>Soporte remoto</li>
+          <li>Visitas en sitio</li>
+          <li>Monitoreo</li>
+          <li>Mantenimiento preventivo y correctivo</li>
+        </ul>
+      </div>
+      <div class="sec-slot" aria-hidden="true">
+        <svg class="scene scene-support" viewBox="0 0 400 400">
+          <g class="checks"><rect x="250" y="60" width="130" height="34" rx="8"/><rect x="250" y="110" width="130" height="34" rx="8"/><rect x="250" y="160" width="130" height="34" rx="8"/>
+          <circle class="ok" cx="268" cy="77" r="6"/><circle class="ok" cx="268" cy="127" r="6"/><circle class="ok" cx="268" cy="177" r="6"/>
+          <text x="282" y="81">Red</text><text x="282" y="131">Copias</text><text x="282" y="181">Equipos</text></g>
+          <rect x="20" y="290" width="150" height="70" rx="10"/><text x="36" y="318">Ticket de ejemplo</text><text class="muted" x="36" y="342">Registrado · en curso</text>
+        </svg>
+      </div>
+      <img class="kai-inline" src="img/kai-provisional-480.webp" alt="" width="480" height="653" loading="lazy">
+    </section>
+
+    <section class="sec" id="infraestructura" data-side="right" data-scale="0.9" data-pose="kai-07-infra-cable" data-move="slide">
+      <div class="sec-text">
+        <p class="eyebrow">Conectividad</p>
+        <h2>Infraestructura y redes</h2>
+        <p class="lead">Diseñamos, instalamos y administramos la base tecnológica de tu empresa.</p>
+        <ul class="feat">
+          <li>Redes cableadas e inalámbricas</li>
+          <li>Servidores y almacenamiento</li>
+          <li>Soluciones cloud</li>
+          <li>Documentación y diagramas de red</li>
+        </ul>
+      </div>
+      <div class="sec-slot" aria-hidden="true">
+        <svg class="scene scene-infra" viewBox="0 0 400 400">
+          <rect x="290" y="40" width="90" height="320" rx="8"/>
+          <g class="units"><rect x="302" y="60" width="66" height="30" rx="4"/><rect x="302" y="100" width="66" height="30" rx="4"/><rect x="302" y="140" width="66" height="30" rx="4"/><rect x="302" y="180" width="66" height="30" rx="4"/><rect x="302" y="220" width="66" height="30" rx="4"/></g>
+          <g class="leds"><circle cx="356" cy="75" r="3"/><circle cx="356" cy="115" r="3"/><circle cx="356" cy="155" r="3"/><circle cx="356" cy="195" r="3"/><circle cx="356" cy="235" r="3"/></g>
+          <path class="flow" d="M40 120h80v80h80M40 280h120v-80"/><circle cx="40" cy="120" r="8"/><circle cx="40" cy="280" r="8"/>
+        </svg>
+      </div>
+      <img class="kai-inline" src="img/kai-provisional-480.webp" alt="" width="480" height="653" loading="lazy">
+    </section>
+
+    <section class="sec" id="desarrollo" data-side="left" data-scale="0.9" data-pose="kai-08-dev-tecleando" data-move="fly">
+      <div class="sec-text">
+        <p class="eyebrow">De la idea al despliegue</p>
+        <h2>Desarrollo de software</h2>
+        <p class="lead">Software a la medida, web y móvil, con tecnologías modernas.</p>
+        <ul class="feat">
+          <li>Aplicaciones web</li>
+          <li>Apps móviles</li>
+          <li>Sistemas empresariales</li>
+          <li>Automatización e integración de sistemas</li>
+        </ul>
+      </div>
+      <div class="sec-slot" aria-hidden="true">
+        <svg class="scene scene-dev" viewBox="0 0 400 400">
+          <rect x="30" y="40" width="200" height="140" rx="10"/>
+          <g class="code"><path d="M50 70h90M50 92h130M66 114h80M66 136h110M50 158h60"/></g>
+          <rect x="250" y="90" width="130" height="180" rx="12"/><rect class="ui" x="264" y="110" width="102" height="40" rx="6"/><rect class="ui" x="264" y="160" width="102" height="20" rx="4"/><rect class="ui" x="264" y="190" width="70" height="20" rx="4"/>
+          <path class="kbd" d="M60 330h280M80 350h240"/>
+        </svg>
+      </div>
+      <img class="kai-inline" src="img/kai-provisional-480.webp" alt="" width="480" height="653" loading="lazy">
+    </section>
+
+    <section class="sec" id="ia" data-side="right" data-scale="0.9" data-pose="kai-09-ia-pensando" data-move="slide">
+      <div class="sec-text">
+        <p class="eyebrow">Inteligencia aplicada</p>
+        <h2>IA y analítica</h2>
+        <p class="lead">Automatización inteligente y analítica avanzada para optimizar tu operación.</p>
+        <ul class="feat">
+          <li>Analítica predictiva</li>
+          <li>NLP y chatbots</li>
+          <li>Visión por computador</li>
+          <li>Consultoría en IA</li>
+        </ul>
+      </div>
+      <div class="sec-slot" aria-hidden="true">
+        <svg class="scene scene-ai" viewBox="0 0 400 400">
+          <path class="flow" d="M60 80L150 140L60 220M60 80L150 260M60 220L150 140M150 140L250 200M150 260L250 200M250 200L340 120M250 200L340 300"/>
+          <g class="nodes"><circle cx="60" cy="80" r="9"/><circle cx="60" cy="220" r="9"/><circle cx="150" cy="140" r="9"/><circle cx="150" cy="260" r="9"/><circle cx="250" cy="200" r="11"/><circle cx="340" cy="120" r="9"/><circle cx="340" cy="300" r="9"/></g>
+        </svg>
+      </div>
+      <img class="kai-inline" src="img/kai-provisional-480.webp" alt="" width="480" height="653" loading="lazy">
+    </section>
+
+    <section class="sec" id="equipos" data-side="left" data-scale="0.9" data-pose="kai-10-equipos-portatil" data-move="fly">
+      <div class="sec-text">
+        <p class="eyebrow">Hardware empresarial</p>
+        <h2>Venta de equipos</h2>
+        <p class="lead">Te asesoramos en la compra y entregamos los equipos configurados, instalados y con soporte.</p>
+        <ul class="cards">
+          <li>Workstations</li><li>Servidores y almacenamiento</li><li>Portátiles</li><li>Redes</li><li>Periféricos y accesorios</li>
+        </ul>
+      </div>
+      <div class="sec-slot" aria-hidden="true">
+        <svg class="scene scene-gear" viewBox="0 0 400 400">
+          <rect x="240" y="60" width="130" height="90" rx="8"/><path d="M225 160h160"/>
+          <rect x="260" y="200" width="100" height="150" rx="8"/><path d="M280 230h60M280 255h60"/>
+          <rect x="30" y="300" width="110" height="50" rx="8"/>
+        </svg>
+      </div>
+      <img class="kai-inline" src="img/kai-provisional-480.webp" alt="" width="480" height="653" loading="lazy">
+    </section>
+
+    <section class="sec" id="consultoria" data-side="right" data-scale="0.9" data-pose="kai-11-consultoria-senalando" data-move="slide">
+      <div class="sec-text">
+        <p class="eyebrow">Acompañamiento</p>
+        <h2>Consultoría tecnológica</h2>
+        <p class="lead">Analizamos tu situación actual y diseñamos contigo una hoja de ruta tecnológica a la medida de tu empresa.</p>
+        <ol class="steps">
+          <li><b>Diagnóstico</b> de equipos, red, seguridad y procesos</li>
+          <li><b>Hoja de ruta</b> con prioridades y presupuesto</li>
+          <li><b>Implementación</b> y seguimiento</li>
+        </ol>
+      </div>
+      <div class="sec-slot" aria-hidden="true">
+        <svg class="scene scene-consult" viewBox="0 0 400 400">
+          <rect x="30" y="60" width="340" height="230" rx="12"/>
+          <path class="flow" d="M60 250L140 200L220 220L300 130L340 110"/>
+          <g class="phases"><rect x="60" y="310" width="90" height="34" rx="17"/><rect x="160" y="310" width="90" height="34" rx="17"/><rect x="260" y="310" width="90" height="34" rx="17"/></g>
+        </svg>
+      </div>
+      <img class="kai-inline" src="img/kai-provisional-480.webp" alt="" width="480" height="653" loading="lazy">
+    </section>
+
+    <section class="sec contact" id="contacto" data-side="right" data-scale="1.05" data-pose="kai-12-contacto-invitacion" data-move="fly">
+      <div class="sec-text">
+        <p class="eyebrow">Hablemos</p>
+        <h2>Construyamos algo juntos</h2>
+        <p class="lead">Cuéntanos qué necesitas y te enviamos una propuesta.</p>
+        <form id="contact-form" class="form" novalidate>
+          <div class="row">
+            <label>Nombre completo<input name="nombre" autocomplete="name" required></label>
+            <label>Empresa<input name="empresa" autocomplete="organization"></label>
+          </div>
+          <div class="row">
+            <label>Correo<input name="correo" type="email" autocomplete="email" required></label>
+            <label>Teléfono<input name="telefono" type="tel" autocomplete="tel"></label>
+          </div>
+          <label>Servicio de interés
+            <select name="servicio" required>
+              <option value="">Selecciona una opción</option>
+              <option>Respaldo y continuidad</option><option>Seguridad y cumplimiento</option><option>Soporte TI y Helpdesk</option>
+              <option>Infraestructura y redes</option><option>Desarrollo de software</option><option>IA y analítica</option>
+              <option>Venta de equipos</option><option>Consultoría tecnológica</option><option>Otro</option>
+            </select>
+          </label>
+          <label>Mensaje<textarea name="mensaje" rows="4" required></textarea></label>
+          <label class="hp" aria-hidden="true">No llenar<input name="_honey" tabindex="-1" autocomplete="off"></label>
+          <label class="check"><input type="checkbox" name="datos" required> Autorizo el tratamiento de mis datos personales (Ley 1581 de 2012).</label>
+          <button class="btn" type="submit" data-cta>Enviar solicitud</button>
+          <p class="form-status" role="status" aria-live="polite"></p>
+        </form>
+        <div class="contact-info">
+          <p><b>Ubicación:</b> Bogotá, Colombia (atención presencial bajo agenda)</p>
+          <p><b>Horario:</b> lunes a viernes 8:00 a. m. – 6:00 p. m.; sábados 9:00 a. m. – 1:00 p. m.</p>
+          <a class="btn btn-ghost wa" href="#" data-wa hidden>Cotizaciones por WhatsApp</a>
+        </div>
+      </div>
+      <div class="sec-slot" aria-hidden="true"></div>
+      <img class="kai-inline" src="img/kai-provisional-480.webp" alt="" width="480" height="653" loading="lazy">
+    </section>
+  </main>
+
+  <footer class="footer">
+    <p>© 2026 Kairos IT SAS · Bogotá, Colombia</p>
+  </footer>
+
+  <a class="wa-float" href="#" data-wa hidden aria-label="Cotizaciones por WhatsApp">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a9 9 0 0 0-7.8 13.5L3 21l4.6-1.2A9 9 0 1 0 12 3z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M9 8.5c0 3.5 3 6.5 6.5 6.5l1-1.6-2-1-1 .8a5 5 0 0 1-2.7-2.7l.8-1-1-2z" fill="currentColor"/></svg>
+  </a>
+
+  <script src="vendor/gsap.min.js" defer></script>
+  <script src="vendor/ScrollTrigger.min.js" defer></script>
+  <script src="js/rediseno.js" defer></script>
+</body>
+</html>
