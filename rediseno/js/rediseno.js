@@ -78,8 +78,8 @@ window.addEventListener("load", () => {
   const showDev = new URLSearchParams(location.search).has("dev");
 
   // Poses: cuando lleguen las imágenes definitivas se agregan como <img class="kai-pose" data-pose="kai-XX-...">.
-  const poses = Object.fromEntries([...document.querySelectorAll(".kai-pose")].map((i) => [i.dataset.pose, i]));
-  let currentPose = "base";
+  const poses = Object.fromEntries([...document.querySelectorAll(".kai-pose:not(.kai-blink)")].map((i) => [i.dataset.pose, i]));
+  let currentPose = "kai-01-saludo";
   function setPose(name) {
     const target = poses[name] ? name : "base";
     if (showDev) { devtag.hidden = false; devtag.textContent = `Pose: ${name}${poses[name] ? "" : " (provisional)"}`; }
@@ -169,11 +169,12 @@ window.addEventListener("load", () => {
   });
 
   // Parpadeo (se activa cuando exista la pose kai-02-parpadeo)
-  if (poses["kai-02-parpadeo"]) {
+  const blinkImg = document.querySelector(".kai-blink");
+  if (blinkImg) {
     const blink = () => {
       if (currentPose === "kai-01-saludo") {
-        poses["kai-02-parpadeo"].classList.add("is-active");
-        setTimeout(() => poses["kai-02-parpadeo"].classList.remove("is-active"), 120);
+        blinkImg.classList.add("is-active");
+        setTimeout(() => blinkImg.classList.remove("is-active"), 130);
       }
       setTimeout(blink, 3000 + Math.random() * 3000);
     };
