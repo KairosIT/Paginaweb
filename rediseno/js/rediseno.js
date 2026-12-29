@@ -71,6 +71,13 @@ window.addEventListener("load", () => {
   }
   gsap.registerPlugin(ScrollTrigger);
 
+  // Carga progresiva: las poses que no son del inicio se descargan cuando el navegador queda libre
+  const lazyPoses = [...document.querySelectorAll(".kai-pose[data-src]")];
+  const loadPoses = () => lazyPoses.forEach((img, i) => setTimeout(() => {
+    img.srcset = img.dataset.srcset; img.src = img.dataset.src;
+  }, i * 150));
+  (window.requestIdleCallback || ((f) => setTimeout(f, 800)))(loadPoses);
+
   const move = document.querySelector(".kai-move");
   const tilt = document.querySelector(".kai-tilt");
   const glow = document.querySelector(".kai-glow");
@@ -81,8 +88,8 @@ window.addEventListener("load", () => {
   const poses = Object.fromEntries([...document.querySelectorAll(".kai-pose:not(.kai-blink)")].map((i) => [i.dataset.pose, i]));
   let currentPose = "kai-01-saludo";
   function setPose(name) {
-    const target = poses[name] ? name : "base";
-    if (showDev) { devtag.hidden = false; devtag.textContent = `Pose: ${name}${poses[name] ? "" : " (provisional)"}`; }
+    const target = poses[name] ? name : currentPose;
+    if (showDev) { devtag.hidden = false; devtag.textContent = `Pose: ${name}`; }
     if (target === currentPose) return;
     poses[currentPose].classList.remove("is-active");
     poses[target].classList.add("is-active");
