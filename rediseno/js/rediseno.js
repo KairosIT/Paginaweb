@@ -128,12 +128,13 @@ window.addEventListener("load", () => {
     sections.slice(1).forEach((s, i) => {
       const prev = sections[i];
       const fly = flights && s.dataset.move === "fly";
+      const flyPose = () => (slotX(s) < slotX(prev) - 1 ? "kai-13-vuelo" : "kai-13-vuelo-der");
       const tl = gsap.timeline({
         scrollTrigger: {
           trigger: s, start: "top 85%", end: "top 20%", scrub: 0.6, invalidateOnRefresh: true,
-          onEnter: () => setPose(fly ? "kai-13-vuelo" : s.dataset.pose),
+          onEnter: () => setPose(fly ? flyPose() : s.dataset.pose),
           onLeaveBack: () => setPose(prev.dataset.pose),
-          onUpdate: (self) => { if (self.progress > 0.75) setPose(s.dataset.pose); else if (fly && self.progress > 0.05) setPose("kai-13-vuelo"); },
+          onUpdate: (self) => { if (self.progress > 0.75) setPose(s.dataset.pose); else if (fly && self.progress > 0.05) setPose(flyPose()); },
         },
       });
       const dir = Math.sign(slotX(s) - slotX(prev)) || 1;
